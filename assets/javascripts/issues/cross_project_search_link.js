@@ -5,7 +5,7 @@
 addEventListener("DOMContentLoaded", () => {
   const queryForm = document.querySelector("#query_form");
   if (!queryForm) return;
-  if (!document.querySelector("body[class^='project-']")) return;
+  if (!document.querySelector("body[class*='project-']")) return;
 
   const i18nAll = {
     en: {
