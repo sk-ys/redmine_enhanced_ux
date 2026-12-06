@@ -935,9 +935,7 @@
   #projects-index {
     .link-box {
       display: flex;
-      gap: 10px;
       margin: 0;
-      margin-left: 0.5em;
 
       max-height: 0;
       opacity: 0;
@@ -954,6 +952,24 @@
         font-size: 0.8em;
         white-space: nowrap;
         background-size: 12px;
+        background-color: rgb(var(--oc-blue-1-rgb, 208, 235, 255), 0.3);
+        border: 1px solid rgb(var(--oc-blue-2-rgb, 165, 216, 255), 0.3);
+        padding: 3px 5px;
+
+        &:first-of-type {
+          margin-left: 5px;
+          border-radius: 8px 0 0 8px;
+        }
+
+        &:last-of-type {
+          margin-right: 5px;
+          border-radius: 0 8px 8px 0;
+        }
+
+        &:hover {
+          background-color: rgb(var(--oc-blue-1-rgb, 208, 235, 255), 1);
+          border-color: rgb(var(--oc-blue-2-rgb, 165, 216, 255), 1);
+        }
       }
 
       @media screen and (max-width: 899px) {
@@ -964,11 +980,13 @@
     }
 
     div:is(.root, .child):has(> a.project):hover .link-box {
-      max-height: 1em;
+      max-height: calc(1em + 6px);
       opacity: 1;
       pointer-events: auto;
-      margin-top: 5px;
-      margin-bottom: 5px;
+    }
+
+    div.child:has(> a.project):hover .link-box {
+      margin-top: 6px;
     }
   }
 
