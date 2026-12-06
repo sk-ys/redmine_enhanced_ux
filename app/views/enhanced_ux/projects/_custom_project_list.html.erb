@@ -14,6 +14,7 @@
         activity: false,
         roadmap: false,
         issues: true,
+        spentTime: false,
         wiki: true,
         projectSettings: true,
       },
@@ -34,6 +35,7 @@
         labelActivity: "Activity",
         labelRoadmap: "Roadmap",
         labelIssues: "Issues",
+        labelSpentTime: "Spent Time",
         labelWiki: "Wiki",
         labelSettings: "Settings",
         labelCancel: "Cancel",
@@ -54,6 +56,7 @@
         labelActivity: "活動",
         labelRoadmap: "ロードマップ",
         labelIssues: "チケット一覧",
+        labelSpentTime: "作業時間",
         labelWiki: "Wiki",
         labelSettings: "設定",
         labelCancel: "キャンセル",
@@ -221,6 +224,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelSpentTime,
+              "project_shortcut_menu_spent_time",
+              settings.projectShortcutMenu?.spentTime,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelWiki,
               "project_shortcut_menu_wiki",
               settings.projectShortcutMenu?.wiki,
@@ -286,6 +295,9 @@
                       "checked",
                     ),
                     issues: $("#project_shortcut_menu_issue_list").prop(
+                      "checked",
+                    ),
+                    spentTime: $("#project_shortcut_menu_spent_time").prop(
                       "checked",
                     ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
@@ -529,6 +541,15 @@
               .addClass("icon icon-list")
               .appendTo($linkBox);
             insertSvgIcon($issueListLink, "icon--list", 14);
+          }
+
+          if (settings.projectShortcutMenu?.spentTime) {
+            const $spentTimeLink = $("<a>")
+              .attr("href", `${projectHref}/time_entries`)
+              .text(i18n.labelSpentTime)
+              .addClass("icon icon-time")
+              .appendTo($linkBox);
+            insertSvgIcon($spentTimeLink, "icon--time", 14);
           }
 
           if (settings.projectShortcutMenu?.wiki) {
