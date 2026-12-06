@@ -11,6 +11,7 @@
       projectShortcutMenu: {
         enabled: true,
         newIssue: true,
+        activity: false,
         roadmap: false,
         issues: true,
         wiki: true,
@@ -30,6 +31,7 @@
         labelSaveAndReload: "Save and Reload",
         labelResetAndReload: "Reset and Reload",
         labelNewIssue: "New Issue",
+        labelActivity: "Activity",
         labelRoadmap: "Roadmap",
         labelIssues: "Issues",
         labelWiki: "Wiki",
@@ -49,6 +51,7 @@
         labelSaveAndReload: "保存して再読み込み",
         labelResetAndReload: "リセットして再読み込み",
         labelNewIssue: "新規チケット",
+        labelActivity: "活動",
         labelRoadmap: "ロードマップ",
         labelIssues: "チケット一覧",
         labelWiki: "Wiki",
@@ -200,6 +203,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelActivity,
+              "project_shortcut_menu_activity",
+              settings.projectShortcutMenu?.activity,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelRoadmap,
               "project_shortcut_menu_roadmap",
               settings.projectShortcutMenu?.roadmap,
@@ -265,6 +274,9 @@
                   ),
                   projectShortcutMenu: {
                     enabled: $("#project_shortcut_menu_enabled").prop(
+                      "checked",
+                    ),
+                    activity: $("#project_shortcut_menu_activity").prop(
                       "checked",
                     ),
                     newIssue: $("#project_shortcut_menu_new_issue").prop(
@@ -490,6 +502,15 @@
               .addClass("icon icon-add")
               .appendTo($linkBox);
             insertSvgIcon($newIssueLink, "icon--add", 14);
+          }
+
+          if (settings.projectShortcutMenu?.activity) {
+            const $activityLink = $("<a>")
+              .attr("href", `${projectHref}/activity`)
+              .text(i18n.labelActivity)
+              .addClass("icon icon-history")
+              .appendTo($linkBox);
+            insertSvgIcon($activityLink, "icon--history", 14);
           }
 
           if (settings.projectShortcutMenu?.roadmap) {
