@@ -15,6 +15,7 @@
         roadmap: false,
         issues: true,
         spentTime: false,
+        news: false,
         wiki: true,
         projectSettings: true,
       },
@@ -36,6 +37,7 @@
         labelRoadmap: "Roadmap",
         labelIssues: "Issues",
         labelSpentTime: "Spent Time",
+        labelNews: "News",
         labelWiki: "Wiki",
         labelSettings: "Settings",
         labelCancel: "Cancel",
@@ -57,6 +59,7 @@
         labelRoadmap: "ロードマップ",
         labelIssues: "チケット一覧",
         labelSpentTime: "作業時間",
+        labelNews: "ニュース",
         labelWiki: "Wiki",
         labelSettings: "設定",
         labelCancel: "キャンセル",
@@ -230,6 +233,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelNews,
+              "project_shortcut_menu_news",
+              settings.projectShortcutMenu?.news,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelWiki,
               "project_shortcut_menu_wiki",
               settings.projectShortcutMenu?.wiki,
@@ -298,6 +307,9 @@
                       "checked",
                     ),
                     spentTime: $("#project_shortcut_menu_spent_time").prop(
+                      "checked",
+                    ),
+                    news: $("#project_shortcut_menu_news").prop(
                       "checked",
                     ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
@@ -550,6 +562,15 @@
               .addClass("icon icon-time")
               .appendTo($linkBox);
             insertSvgIcon($spentTimeLink, "icon--time", 14);
+          }
+
+          if (settings.projectShortcutMenu?.news) {
+            const $newsLink = $("<a>")
+              .attr("href", `${projectHref}/news`)
+              .text(i18n.labelNews)
+              .addClass("icon icon-news")
+              .appendTo($linkBox);
+            insertSvgIcon($newsLink, "icon--news", 14);
           }
 
           if (settings.projectShortcutMenu?.wiki) {
