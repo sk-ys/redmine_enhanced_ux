@@ -955,6 +955,24 @@
       }
     }
   }
+  
+  #simple-side-menu + .ui-menu {
+    /* query menu style */
+    .ui-menu-item:has(> a.query) {
+      display: flex;
+
+      a.query {
+        flex: 1;
+      }
+
+      a.icon-clear-query {
+        flex: 0;
+        min-width: max-content;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+    }
+  }
 
   /* Show headers on mobile environment */
   @media screen and (max-width: 899px) {
