@@ -67,6 +67,7 @@
         ?.match(/^project-(.+)/)[1];
       const syncHeaderVisibilityItems = [];
       const searchLabel = $("#quick-search form label[for=q] > a").text();
+      const submenuPortalClass = "simple-menu-submenu-portal";
 
       if ($adminMenu.length > 0) {
         $topMenu.addClass("has-admin-menu");
@@ -98,12 +99,24 @@
       })();
 
       // ----- Common functions -----
+      function restorePortaledSubmenu($submenu) {
+        $submenu.removeAttr("style");
+        $submenu.removeClass(submenuPortalClass);
+      }
+
+      function closeAllPortaledSubmenus() {
+        $topMenu.find("ul." + submenuPortalClass).each((_, elem) => {
+          restorePortaledSubmenu($(elem));
+        });
+      }
+
       // Show or hide dropdown menu
       function setDropdownVisibility(dropdown, state) {
         if (state) {
           if ($header.css("visibility") != "hidden") return;
           dropdown.addClass("visible");
         } else {
+          closeAllPortaledSubmenus();
           dropdown.removeClass("visible");
         }
       }
@@ -130,7 +143,8 @@
           .addClass("menu-children")
           .insertAfter($menu)
           .parent()
-          .mouseleave(() => {
+          .mouseleave((e) => {
+            if ($(e.relatedTarget).closest("ul." + submenuPortalClass).length > 0) return;
             setDropdownVisibility($menuItems, false);
           });
 
@@ -438,6 +452,71 @@
         $topMenu.prepend($titleBar);
       }
 
+      function enableSubmenuOverflowHandling() {
+        function closePortaledSubmenus(exceptOwner = null, delayed = false) {
+          $topMenu.find("ul." + submenuPortalClass).each((_, elem) => {
+            const $submenu = $(elem);
+            const owner = $submenu.closest(".ui-menu-item")[0];
+            if (exceptOwner && owner === exceptOwner) return;
+            if (!owner || !document.contains(owner) || !delayed) {
+              restorePortaledSubmenu($submenu);
+            }
+          });
+        }
+
+        function portalSubmenu($item) {
+          const $submenu = $item.children(".menu-children");
+          if ($submenu.length === 0) return;
+
+          if (!$submenu.hasClass(submenuPortalClass)) {
+            $submenu.addClass(submenuPortalClass);
+          }
+
+          const itemRect = $item[0].getBoundingClientRect();
+          const submenuWidth = Math.ceil($submenu.outerWidth() || 0);
+          const viewportPadding = 8;
+          const leftCandidate = itemRect.right;
+          const rightOverflow = leftCandidate + submenuWidth > window.innerWidth - viewportPadding;
+          const left = rightOverflow
+            ? Math.max(viewportPadding, itemRect.left - submenuWidth)
+            : leftCandidate;
+
+          $submenu.css({
+            position: "fixed",
+            top: viewportPadding,
+            left,
+          });
+
+          const renderedHeight = $submenu.outerHeight() || 0;
+          const top = Math.min(
+            Math.max(viewportPadding, itemRect.top),
+            window.innerHeight - renderedHeight - viewportPadding,
+          );
+          $submenu.css({ top });
+        }
+
+        $topMenu.on("mouseenter", ".menu-children > .ui-menu-item", function () {
+          const $item = $(this);
+          const $submenu = $item.children(".menu-children");
+          if ($submenu.length === 0) {
+            closePortaledSubmenus(null, true);
+          } else if ($submenu.hasClass(submenuPortalClass)) {
+            // Already portaled, do nothing
+          } else {
+            closePortaledSubmenus($item[0], false);
+            portalSubmenu($item);
+          }
+        });
+
+        $topMenu.on("mouseleave", "ul." + submenuPortalClass, function () {
+          const $submenu = $(this);
+          const owner = $submenu.closest(".ui-menu-item")[0];
+          if (!owner || !document.contains(owner)) {
+            restorePortaledSubmenu($submenu);
+          }
+        });
+      }
+
       // ----- Toggle header visibility function -----
       function enableHeaderVisibilityToggleFeature() {
         const emptyStyle = {
@@ -682,6 +761,7 @@
         createSimpleProjectsMenu();
         createSimpleSearchForm();
         createSimpleTitleBar();
+        enableSubmenuOverflowHandling();
         enableHeaderVisibilityToggleFeature();
         setTimeout(simpleMenuBarOffsetScrollPosition, 1000);
         window.addEventListener("hashchange", () => {
@@ -990,13 +1070,21 @@
       font-size: 1em;
       box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.1);
       border: 1px solid #ccc;
-      top: auto;  /* Override the top offset set by the Additionals Plugin. */
+      width: max-content;
+      max-width: 80vw;
+
+      /* The following properties override the Additionals Plugin settings. */
+      top: auto;
+      max-height: max(100px, calc(100vh - 60px));
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     #simple-search-menu + .menu-children {
       border: none;
     }
   }
+
   #issue_tags input[type="search"] {
     background-color: transparent;
     box-sizing: content-box;
