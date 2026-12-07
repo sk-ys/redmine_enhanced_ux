@@ -16,6 +16,7 @@
         issues: true,
         spentTime: false,
         gantt: false,
+        calendar: false,
         news: false,
         wiki: true,
         forums: false,
@@ -41,6 +42,7 @@
         labelIssues: "Issues",
         labelSpentTime: "Spent Time",
         labelGantt: "Gantt",
+        labelCalendar: "Calendar",
         labelNews: "News",
         labelWiki: "Wiki",
         labelForums: "Forums",
@@ -66,6 +68,7 @@
         labelIssues: "チケット一覧",
         labelSpentTime: "作業時間",
         labelGantt: "ガントチャート",
+        labelCalendar: "カレンダー",
         labelNews: "ニュース",
         labelWiki: "Wiki",
         labelForums: "フォーラム",
@@ -248,6 +251,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelCalendar,
+              "project_shortcut_menu_calendar",
+              settings.projectShortcutMenu?.calendar,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelNews,
               "project_shortcut_menu_news",
               settings.projectShortcutMenu?.news,
@@ -337,6 +346,9 @@
                       "checked",
                     ),
                     gantt: $("#project_shortcut_menu_gantt").prop(
+                      "checked",
+                    ),
+                    calendar: $("#project_shortcut_menu_calendar").prop(
                       "checked",
                     ),
                     news: $("#project_shortcut_menu_news").prop(
@@ -608,6 +620,16 @@
               .appendTo($linkBox);
             insertSvgIcon($ganttLink, "icon--stats", 14);
           }
+
+          if (settings.projectShortcutMenu?.calendar) {
+            const $calendarLink = $("<a>")
+              .attr("href", `${projectHref}/issues/calendar`)
+              .text(i18n.labelCalendar)
+              .addClass("icon icon-time")
+              .appendTo($linkBox);
+            insertSvgIcon($calendarLink, "icon--time", 14);
+          }
+          // TODO: Calendar icon might need to be updated if a specific calendar icon is available
 
           if (settings.projectShortcutMenu?.news) {
             const $newsLink = $("<a>")
