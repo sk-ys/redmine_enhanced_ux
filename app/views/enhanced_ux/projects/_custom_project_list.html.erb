@@ -17,6 +17,7 @@
         spentTime: false,
         news: false,
         wiki: true,
+        forums: false,
         projectSettings: true,
       },
       collapsibleSubprojects: true,
@@ -39,6 +40,7 @@
         labelSpentTime: "Spent Time",
         labelNews: "News",
         labelWiki: "Wiki",
+        labelForums: "Forums",
         labelSettings: "Settings",
         labelCancel: "Cancel",
         labelCriteria: "Criteria",
@@ -61,6 +63,7 @@
         labelSpentTime: "作業時間",
         labelNews: "ニュース",
         labelWiki: "Wiki",
+        labelForums: "フォーラム",
         labelSettings: "設定",
         labelCancel: "キャンセル",
         labelCriteria: "抽出条件",
@@ -245,6 +248,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelForums,
+              "project_shortcut_menu_forums",
+              settings.projectShortcutMenu?.forums,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelSettings,
               "project_shortcut_menu_project_settings",
               settings.projectShortcutMenu?.projectSettings,
@@ -313,6 +322,9 @@
                       "checked",
                     ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
+                    forums: $("#project_shortcut_menu_forums").prop(
+                      "checked",
+                    ),
                     projectSettings: $(
                       "#project_shortcut_menu_project_settings",
                     ).prop("checked"),
@@ -580,6 +592,15 @@
               .addClass("icon icon-wiki-page")
               .appendTo($linkBox);
             insertSvgIcon($wikiLink, "icon--wiki-page", 14);
+          }
+
+          if (settings.projectShortcutMenu?.forums) {
+            const $forumsLink = $("<a>")
+              .attr("href", `${projectHref}/boards`)
+              .text(i18n.labelForums)
+              .addClass("icon icon-comment")
+              .appendTo($linkBox);
+            insertSvgIcon($forumsLink, "icon--comment", 14);
           }
 
           if (settings.projectShortcutMenu?.projectSettings) {
