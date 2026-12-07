@@ -18,6 +18,7 @@
         news: false,
         wiki: true,
         forums: false,
+        repository: false,
         projectSettings: true,
       },
       collapsibleSubprojects: true,
@@ -41,6 +42,7 @@
         labelNews: "News",
         labelWiki: "Wiki",
         labelForums: "Forums",
+        labelRepository: "Repository",
         labelSettings: "Settings",
         labelCancel: "Cancel",
         labelCriteria: "Criteria",
@@ -64,6 +66,7 @@
         labelNews: "ニュース",
         labelWiki: "Wiki",
         labelForums: "フォーラム",
+        labelRepository: "リポジトリ",
         labelSettings: "設定",
         labelCancel: "キャンセル",
         labelCriteria: "抽出条件",
@@ -254,6 +257,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelRepository,
+              "project_shortcut_menu_repository",
+              settings.projectShortcutMenu?.repository,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelSettings,
               "project_shortcut_menu_project_settings",
               settings.projectShortcutMenu?.projectSettings,
@@ -323,6 +332,9 @@
                     ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
                     forums: $("#project_shortcut_menu_forums").prop(
+                      "checked",
+                    ),
+                    repository: $("#project_shortcut_menu_repository").prop(
                       "checked",
                     ),
                     projectSettings: $(
@@ -601,6 +613,15 @@
               .addClass("icon icon-comment")
               .appendTo($linkBox);
             insertSvgIcon($forumsLink, "icon--comment", 14);
+          }
+
+          if (settings.projectShortcutMenu?.repository) {
+            const $repositoryLink = $("<a>")
+              .attr("href", `${projectHref}/repository`)
+              .text(i18n.labelRepository)
+              .addClass("icon icon-changeset")
+              .appendTo($linkBox);
+            insertSvgIcon($repositoryLink, "icon--changeset", 14);
           }
 
           if (settings.projectShortcutMenu?.projectSettings) {
