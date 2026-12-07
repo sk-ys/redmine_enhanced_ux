@@ -18,6 +18,7 @@
         gantt: false,
         calendar: false,
         news: false,
+        documents: false,
         wiki: true,
         forums: false,
         repository: false,
@@ -44,6 +45,7 @@
         labelGantt: "Gantt",
         labelCalendar: "Calendar",
         labelNews: "News",
+        labelDocuments: "Documents",
         labelWiki: "Wiki",
         labelForums: "Forums",
         labelRepository: "Repository",
@@ -70,6 +72,7 @@
         labelGantt: "ガントチャート",
         labelCalendar: "カレンダー",
         labelNews: "ニュース",
+        labelDocuments: "ドキュメント",
         labelWiki: "Wiki",
         labelForums: "フォーラム",
         labelRepository: "リポジトリ",
@@ -263,6 +266,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelDocuments,
+              "project_shortcut_menu_documents",
+              settings.projectShortcutMenu?.documents,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelWiki,
               "project_shortcut_menu_wiki",
               settings.projectShortcutMenu?.wiki,
@@ -352,6 +361,9 @@
                       "checked",
                     ),
                     news: $("#project_shortcut_menu_news").prop(
+                      "checked",
+                    ),
+                    documents: $("#project_shortcut_menu_documents").prop(
                       "checked",
                     ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
@@ -638,6 +650,15 @@
               .addClass("icon icon-news")
               .appendTo($linkBox);
             insertSvgIcon($newsLink, "icon--news", 14);
+          }
+
+          if (settings.projectShortcutMenu?.documents) {
+            const $documentsLink = $("<a>")
+              .attr("href", `${projectHref}/documents`)
+              .text(i18n.labelDocuments)
+              .addClass("icon icon-document")
+              .appendTo($linkBox);
+            insertSvgIcon($documentsLink, "icon--document", 14);
           }
 
           if (settings.projectShortcutMenu?.wiki) {
