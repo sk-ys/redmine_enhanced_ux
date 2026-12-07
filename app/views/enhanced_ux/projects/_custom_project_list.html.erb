@@ -15,6 +15,7 @@
         roadmap: false,
         issues: true,
         spentTime: false,
+        gantt: false,
         news: false,
         wiki: true,
         forums: false,
@@ -39,6 +40,7 @@
         labelRoadmap: "Roadmap",
         labelIssues: "Issues",
         labelSpentTime: "Spent Time",
+        labelGantt: "Gantt",
         labelNews: "News",
         labelWiki: "Wiki",
         labelForums: "Forums",
@@ -63,6 +65,7 @@
         labelRoadmap: "ロードマップ",
         labelIssues: "チケット一覧",
         labelSpentTime: "作業時間",
+        labelGantt: "ガントチャート",
         labelNews: "ニュース",
         labelWiki: "Wiki",
         labelForums: "フォーラム",
@@ -239,6 +242,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelGantt,
+              "project_shortcut_menu_gantt",
+              settings.projectShortcutMenu?.gantt,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelNews,
               "project_shortcut_menu_news",
               settings.projectShortcutMenu?.news,
@@ -325,6 +334,9 @@
                       "checked",
                     ),
                     spentTime: $("#project_shortcut_menu_spent_time").prop(
+                      "checked",
+                    ),
+                    gantt: $("#project_shortcut_menu_gantt").prop(
                       "checked",
                     ),
                     news: $("#project_shortcut_menu_news").prop(
@@ -586,6 +598,15 @@
               .addClass("icon icon-time")
               .appendTo($linkBox);
             insertSvgIcon($spentTimeLink, "icon--time", 14);
+          }
+
+          if (settings.projectShortcutMenu?.gantt) {
+            const $ganttLink = $("<a>")
+              .attr("href", `${projectHref}/issues/gantt`)
+              .text(i18n.labelGantt)
+              .addClass("icon icon-stats")
+              .appendTo($linkBox);
+            insertSvgIcon($ganttLink, "icon--stats", 14);
           }
 
           if (settings.projectShortcutMenu?.news) {
