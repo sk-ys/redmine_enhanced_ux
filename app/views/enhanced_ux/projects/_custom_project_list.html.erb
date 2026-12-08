@@ -21,6 +21,7 @@
         documents: false,
         wiki: true,
         forums: false,
+        files: false,
         repository: false,
         projectSettings: true,
       },
@@ -47,6 +48,7 @@
         labelNews: "News",
         labelDocuments: "Documents",
         labelWiki: "Wiki",
+        labelFiles: "Files",
         labelForums: "Forums",
         labelRepository: "Repository",
         labelSettings: "Settings",
@@ -74,6 +76,7 @@
         labelNews: "ニュース",
         labelDocuments: "ドキュメント",
         labelWiki: "Wiki",
+        labelFiles: "ファイル",
         labelForums: "フォーラム",
         labelRepository: "リポジトリ",
         labelSettings: "設定",
@@ -278,6 +281,12 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelFiles,
+              "project_shortcut_menu_files",
+              settings.projectShortcutMenu?.files,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelForums,
               "project_shortcut_menu_forums",
               settings.projectShortcutMenu?.forums,
@@ -368,6 +377,9 @@
                     ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
                     forums: $("#project_shortcut_menu_forums").prop(
+                      "checked",
+                    ),
+                    files: $("#project_shortcut_menu_files").prop(
                       "checked",
                     ),
                     repository: $("#project_shortcut_menu_repository").prop(
@@ -677,6 +689,15 @@
               .addClass("icon icon-comment")
               .appendTo($linkBox);
             insertSvgIcon($forumsLink, "icon--comment", 14);
+          }
+
+          if (settings.projectShortcutMenu?.files) {
+            const $filesLink = $("<a>")
+              .attr("href", `${projectHref}/files`)
+              .text(i18n.labelFiles)
+              .addClass("icon icon-file")
+              .appendTo($linkBox);
+            insertSvgIcon($filesLink, "icon--file", 14);
           }
 
           if (settings.projectShortcutMenu?.repository) {
