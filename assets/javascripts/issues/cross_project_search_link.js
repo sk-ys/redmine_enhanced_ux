@@ -7,6 +7,29 @@ addEventListener("DOMContentLoaded", () => {
   if (!queryForm) return;
   if (!document.querySelector("body[class*='project-']")) return;
 
+  if (!document.querySelector("#cross-project-search-link-style")) {
+    const style = document.createElement("style");
+    style.id = "cross-project-search-link-style";
+    style.textContent = `
+      #query_form_with_buttons .search-across-all-projects {
+        cursor: pointer;
+        margin-right: 1em;
+      }
+
+      h2:has(#query_form_open_button) + #query_form #query_form_with_buttons .search-across-all-projects {
+        position: absolute;
+        left: 20px;
+      }
+
+      @media screen and (max-width: 899px) {
+        #query_form_with_buttons .search-across-all-projects {
+          position: static !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   const i18nAll = {
     en: {
       crossProjectSearch: "Cross Project Search",
@@ -36,12 +59,6 @@ addEventListener("DOMContentLoaded", () => {
       "title",
       i18n.crossProjectSearchDescription,
     );
-    Object.assign(crossProjectsSearchLink.style, {
-      cursor: "pointer",
-      marginRight: "1em",
-      position: "absolute",
-      left: "20px",
-    });
     crossProjectsSearchLink.addEventListener("click", () => {
       location.href = location.href.replace(/(\/projects\/.+\/)/, "/");
     });
