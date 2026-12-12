@@ -11,6 +11,7 @@
       projectShortcutMenu: {
         enabled: true,
         iconOnly: false,
+        alwaysShow: false,
         newIssue: true,
         activity: false,
         roadmap: false,
@@ -36,6 +37,7 @@
         labelCompactQueryForm: "Compact Query Form",
         labelProjectShortcutMenu: "Project Shortcut Menu",
         labelProjectShortcutMenuIconOnly: "Show project shortcut menu as icons only",
+        labelProjectShortcutMenuAlwaysShow: "Always Show Project Shortcut Menu",
         labelCollapsibleSubprojects: "Collapsible Subprojects",
         labelToggleDescriptionFeature: "Toggle Description Feature",
         labelSaveAndReload: "Save and Reload",
@@ -65,6 +67,7 @@
         labelCompactQueryForm: "コンパクトな抽出条件",
         labelProjectShortcutMenu: "プロジェクトショートカットメニュー",
         labelProjectShortcutMenuIconOnly: "プロジェクトショートカットメニューをアイコンのみ表示",
+        labelProjectShortcutMenuAlwaysShow: "プロジェクトショートカットメニューを常に表示",
         labelCollapsibleSubprojects: "サブプロジェクトの折りたたみ",
         labelToggleDescriptionFeature: "説明の表示切替機能",
         labelSaveAndReload: "保存して再読み込み",
@@ -312,6 +315,11 @@
               "project_shortcut_menu_icon_only",
               settings.projectShortcutMenu?.iconOnly,
             ),
+            generateSettingItem(
+              i18n.labelProjectShortcutMenuAlwaysShow,
+              "project_shortcut_menu_always_show",
+              settings.projectShortcutMenu?.alwaysShow,
+            ),
           )
           .append(
             generateSettingItem(
@@ -357,6 +365,9 @@
                       "checked",
                     ),
                     iconOnly: $("#project_shortcut_menu_icon_only").prop(
+                      "checked",
+                    ),
+                    alwaysShow: $("#project_shortcut_menu_always_show").prop(
                       "checked",
                     ),
                     activity: $("#project_shortcut_menu_activity").prop(
@@ -793,6 +804,10 @@
             $linkBox.children("a").each((i, el) => {
               $(el).attr("title", null);
             });
+          }
+
+          if (settings.projectShortcutMenu?.alwaysShow) {
+            $linkBox.addClass("always-show");
           }
 
           return $linkBox;
@@ -1309,13 +1324,13 @@
       }
     }
 
-    div:is(.root, .child):has(> a.project):hover .link-box {
+    .link-box.always-show, div:is(.root, .child):has(> a.project):hover .link-box {
       max-height: calc(1em + 6px);
       opacity: 1;
       pointer-events: auto;
     }
 
-    div.child:has(> a.project):hover .link-box {
+    .link-box.always-show, div.child:has(> a.project):hover .link-box {
       margin-top: 6px;
     }
   }
