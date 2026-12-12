@@ -10,9 +10,21 @@
       compactQueryForm: true,
       projectShortcutMenu: {
         enabled: true,
+        iconOnly: false,
+        alwaysShow: false,
         newIssue: true,
+        activity: false,
+        roadmap: false,
         issues: true,
+        spentTime: false,
+        gantt: false,
+        calendar: false,
+        news: false,
+        documents: false,
         wiki: true,
+        forums: false,
+        files: false,
+        repository: false,
         projectSettings: true,
       },
       collapsibleSubprojects: true,
@@ -24,13 +36,25 @@
         labelViewSettings: "View Settings",
         labelCompactQueryForm: "Compact Query Form",
         labelProjectShortcutMenu: "Project Shortcut Menu",
+        labelProjectShortcutMenuIconOnly: "Show project shortcut menu as icons only",
+        labelProjectShortcutMenuAlwaysShow: "Always Show Project Shortcut Menu",
         labelCollapsibleSubprojects: "Collapsible Subprojects",
         labelToggleDescriptionFeature: "Toggle Description Feature",
         labelSaveAndReload: "Save and Reload",
         labelResetAndReload: "Reset and Reload",
         labelNewIssue: "New Issue",
+        labelActivity: "Activity",
+        labelRoadmap: "Roadmap",
         labelIssues: "Issues",
+        labelSpentTime: "Spent Time",
+        labelGantt: "Gantt",
+        labelCalendar: "Calendar",
+        labelNews: "News",
+        labelDocuments: "Documents",
         labelWiki: "Wiki",
+        labelFiles: "Files",
+        labelForums: "Forums",
+        labelRepository: "Repository",
         labelSettings: "Settings",
         labelCancel: "Cancel",
         labelCriteria: "Criteria",
@@ -42,13 +66,25 @@
         labelViewSettings: "表示設定",
         labelCompactQueryForm: "コンパクトな抽出条件",
         labelProjectShortcutMenu: "プロジェクトショートカットメニュー",
+        labelProjectShortcutMenuIconOnly: "プロジェクトショートカットメニューをアイコンのみ表示",
+        labelProjectShortcutMenuAlwaysShow: "プロジェクトショートカットメニューを常に表示",
         labelCollapsibleSubprojects: "サブプロジェクトの折りたたみ",
         labelToggleDescriptionFeature: "説明の表示切替機能",
         labelSaveAndReload: "保存して再読み込み",
         labelResetAndReload: "リセットして再読み込み",
         labelNewIssue: "新規チケット",
+        labelActivity: "活動",
+        labelRoadmap: "ロードマップ",
         labelIssues: "チケット一覧",
+        labelSpentTime: "作業時間",
+        labelGantt: "ガントチャート",
+        labelCalendar: "カレンダー",
+        labelNews: "ニュース",
+        labelDocuments: "ドキュメント",
         labelWiki: "Wiki",
+        labelFiles: "ファイル",
+        labelForums: "フォーラム",
+        labelRepository: "リポジトリ",
         labelSettings: "設定",
         labelCancel: "キャンセル",
         labelCriteria: "抽出条件",
@@ -197,9 +233,51 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelActivity,
+              "project_shortcut_menu_activity",
+              settings.projectShortcutMenu?.activity,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelRoadmap,
+              "project_shortcut_menu_roadmap",
+              settings.projectShortcutMenu?.roadmap,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelIssues,
               "project_shortcut_menu_issue_list",
               settings.projectShortcutMenu?.issues,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelSpentTime,
+              "project_shortcut_menu_spent_time",
+              settings.projectShortcutMenu?.spentTime,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelGantt,
+              "project_shortcut_menu_gantt",
+              settings.projectShortcutMenu?.gantt,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelCalendar,
+              "project_shortcut_menu_calendar",
+              settings.projectShortcutMenu?.calendar,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelNews,
+              "project_shortcut_menu_news",
+              settings.projectShortcutMenu?.news,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelDocuments,
+              "project_shortcut_menu_documents",
+              settings.projectShortcutMenu?.documents,
               1,
             ),
             generateSettingItem(
@@ -209,10 +287,38 @@
               1,
             ),
             generateSettingItem(
+              i18n.labelFiles,
+              "project_shortcut_menu_files",
+              settings.projectShortcutMenu?.files,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelForums,
+              "project_shortcut_menu_forums",
+              settings.projectShortcutMenu?.forums,
+              1,
+            ),
+            generateSettingItem(
+              i18n.labelRepository,
+              "project_shortcut_menu_repository",
+              settings.projectShortcutMenu?.repository,
+              1,
+            ),
+            generateSettingItem(
               i18n.labelSettings,
               "project_shortcut_menu_project_settings",
               settings.projectShortcutMenu?.projectSettings,
               1,
+            ),
+            generateSettingItem(
+              i18n.labelProjectShortcutMenuIconOnly,
+              "project_shortcut_menu_icon_only",
+              settings.projectShortcutMenu?.iconOnly,
+            ),
+            generateSettingItem(
+              i18n.labelProjectShortcutMenuAlwaysShow,
+              "project_shortcut_menu_always_show",
+              settings.projectShortcutMenu?.alwaysShow,
             ),
           )
           .append(
@@ -258,13 +364,49 @@
                     enabled: $("#project_shortcut_menu_enabled").prop(
                       "checked",
                     ),
+                    iconOnly: $("#project_shortcut_menu_icon_only").prop(
+                      "checked",
+                    ),
+                    alwaysShow: $("#project_shortcut_menu_always_show").prop(
+                      "checked",
+                    ),
+                    activity: $("#project_shortcut_menu_activity").prop(
+                      "checked",
+                    ),
                     newIssue: $("#project_shortcut_menu_new_issue").prop(
+                      "checked",
+                    ),
+                    roadmap: $("#project_shortcut_menu_roadmap").prop(
                       "checked",
                     ),
                     issues: $("#project_shortcut_menu_issue_list").prop(
                       "checked",
                     ),
+                    spentTime: $("#project_shortcut_menu_spent_time").prop(
+                      "checked",
+                    ),
+                    gantt: $("#project_shortcut_menu_gantt").prop(
+                      "checked",
+                    ),
+                    calendar: $("#project_shortcut_menu_calendar").prop(
+                      "checked",
+                    ),
+                    news: $("#project_shortcut_menu_news").prop(
+                      "checked",
+                    ),
+                    documents: $("#project_shortcut_menu_documents").prop(
+                      "checked",
+                    ),
                     wiki: $("#project_shortcut_menu_wiki").prop("checked"),
+                    forums: $("#project_shortcut_menu_forums").prop(
+                      "checked",
+                    ),
+                    files: $("#project_shortcut_menu_files").prop(
+                      "checked",
+                    ),
+                    repository: $("#project_shortcut_menu_repository").prop(
+                      "checked",
+                    ),
                     projectSettings: $(
                       "#project_shortcut_menu_project_settings",
                     ).prop("checked"),
@@ -473,38 +615,199 @@
 
           if (settings.projectShortcutMenu?.newIssue) {
             const $newIssueLink = $("<a>")
-              .attr("href", `${projectHref}/issues/new`)
+              .attr({
+                "href": `${projectHref}/issues/new`,
+                "aria-label": i18n.labelNewIssue,
+                "title": i18n.labelNewIssue
+              })
               .text(i18n.labelNewIssue)
               .addClass("icon icon-add")
               .appendTo($linkBox);
             insertSvgIcon($newIssueLink, "icon--add", 14);
           }
 
+          if (settings.projectShortcutMenu?.activity) {
+            const $activityLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/activity`,
+                "aria-label": i18n.labelActivity,
+                "title": i18n.labelActivity
+              })
+              .text(i18n.labelActivity)
+              .addClass("icon icon-history")
+              .appendTo($linkBox);
+            insertSvgIcon($activityLink, "icon--history", 14);
+          }
+
+          if (settings.projectShortcutMenu?.roadmap) {
+            const $roadmapLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/roadmap`,
+                "aria-label": i18n.labelRoadmap,
+                "title": i18n.labelRoadmap
+              })
+              .text(i18n.labelRoadmap)
+              .addClass("icon icon-package")
+              .appendTo($linkBox);
+            insertSvgIcon($roadmapLink, "icon--package", 14);
+          }
+
           if (settings.projectShortcutMenu?.issues) {
             const $issueListLink = $("<a>")
-              .attr("href", `${projectHref}/issues`)
+              .attr({
+                "href": `${projectHref}/issues`,
+                "aria-label": i18n.labelIssues,
+                "title": i18n.labelIssues
+              })
               .text(i18n.labelIssues)
               .addClass("icon icon-list")
               .appendTo($linkBox);
             insertSvgIcon($issueListLink, "icon--list", 14);
           }
 
+          if (settings.projectShortcutMenu?.spentTime) {
+            const $spentTimeLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/time_entries`,
+                "aria-label": i18n.labelSpentTime,
+                "title": i18n.labelSpentTime
+              })
+              .text(i18n.labelSpentTime)
+              .addClass("icon icon-time")
+              .appendTo($linkBox);
+            insertSvgIcon($spentTimeLink, "icon--time", 14);
+          }
+
+          if (settings.projectShortcutMenu?.gantt) {
+            const $ganttLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/issues/gantt`,
+                "aria-label": i18n.labelGantt,
+                "title": i18n.labelGantt
+              } )
+              .text(i18n.labelGantt)
+              .addClass("icon icon-stats")
+              .appendTo($linkBox);
+            insertSvgIcon($ganttLink, "icon--stats", 14);
+          }
+
+          if (settings.projectShortcutMenu?.calendar) {
+            const $calendarLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/issues/calendar`,
+                "aria-label": i18n.labelCalendar,
+                "title": i18n.labelCalendar
+              })
+              .text(i18n.labelCalendar)
+              .addClass("icon icon-time")
+              .appendTo($linkBox);
+            insertSvgIcon($calendarLink, "icon--time", 14);
+          }
+          // TODO: Calendar icon might need to be updated if a specific calendar icon is available
+
+          if (settings.projectShortcutMenu?.news) {
+            const $newsLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/news`,
+                "aria-label": i18n.labelNews,
+                "title": i18n.labelNews
+              })
+              .text(i18n.labelNews)
+              .addClass("icon icon-news")
+              .appendTo($linkBox);
+            insertSvgIcon($newsLink, "icon--news", 14);
+          }
+
+          if (settings.projectShortcutMenu?.documents) {
+            const $documentsLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/documents`,
+                "aria-label": i18n.labelDocuments,
+                "title": i18n.labelDocuments
+              })
+              .text(i18n.labelDocuments)
+              .addClass("icon icon-document")
+              .appendTo($linkBox);
+            insertSvgIcon($documentsLink, "icon--document", 14);
+          }
+
           if (settings.projectShortcutMenu?.wiki) {
             const $wikiLink = $("<a>")
-              .attr("href", `${projectHref}/wiki`)
+              .attr({
+                "href": `${projectHref}/wiki`,
+                "aria-label": i18n.labelWiki,
+                "title": i18n.labelWiki
+              })
               .text(i18n.labelWiki)
               .addClass("icon icon-wiki-page")
               .appendTo($linkBox);
             insertSvgIcon($wikiLink, "icon--wiki-page", 14);
           }
 
+          if (settings.projectShortcutMenu?.forums) {
+            const $forumsLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/boards`,
+                "aria-label": i18n.labelForums,
+                "title": i18n.labelForums
+              })
+              .text(i18n.labelForums)
+              .addClass("icon icon-comment")
+              .appendTo($linkBox);
+            insertSvgIcon($forumsLink, "icon--comment", 14);
+          }
+
+          if (settings.projectShortcutMenu?.files) {
+            const $filesLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/files`,
+                "aria-label": i18n.labelFiles,
+                "title": i18n.labelFiles
+              })
+              .text(i18n.labelFiles)
+              .addClass("icon icon-file")
+              .appendTo($linkBox);
+            insertSvgIcon($filesLink, "icon--file", 14);
+          }
+
+          if (settings.projectShortcutMenu?.repository) {
+            const $repositoryLink = $("<a>")
+              .attr({
+                "href": `${projectHref}/repository`,
+                "aria-label": i18n.labelRepository,
+                "title": i18n.labelRepository
+              })
+              .text(i18n.labelRepository)
+              .addClass("icon icon-changeset")
+              .appendTo($linkBox);
+            insertSvgIcon($repositoryLink, "icon--changeset", 14);
+          }
+
           if (settings.projectShortcutMenu?.projectSettings) {
             const $settingLink = $("<a>")
-              .attr("href", `${projectHref}/settings`)
+              .attr({
+                "href": `${projectHref}/settings`,
+                "aria-label": i18n.labelSettings,
+                "title": i18n.labelSettings
+              })
               .text(i18n.labelSettings)
               .addClass("icon icon-settings")
               .appendTo($linkBox);
             insertSvgIcon($settingLink, "icon--settings", 14);
+          }
+
+          if (settings.projectShortcutMenu?.iconOnly) {
+            $linkBox
+              .addClass("icon-only-link-box")
+              .children("a").addClass("icon-only");
+          } else {
+            $linkBox.children("a").each((i, el) => {
+              $(el).attr("title", null);
+            });
+          }
+
+          if (settings.projectShortcutMenu?.alwaysShow) {
+            $linkBox.addClass("always-show");
           }
 
           return $linkBox;
@@ -935,9 +1238,7 @@
   #projects-index {
     .link-box {
       display: flex;
-      gap: 10px;
       margin: 0;
-      margin-left: 0.5em;
 
       max-height: 0;
       opacity: 0;
@@ -954,6 +1255,39 @@
         font-size: 0.8em;
         white-space: nowrap;
         background-size: 12px;
+        background-color: rgba(var(--oc-blue-1-rgb, 208, 235, 255), 0.3);
+        border: 1px solid rgba(var(--oc-blue-2-rgb, 165, 216, 255), 0.3);
+        padding: 3px 7px 3px 5px;
+        overflow: hidden;
+        transition: width 0.3s ease;
+
+        &:first-of-type {
+          margin-left: 5px;
+          border-radius: 8px 0 0 8px;
+        }
+
+        &:last-of-type {
+          margin-right: 5px;
+          border-radius: 0 8px 8px 0;
+        }
+
+        &:hover {
+          background-color: rgb(var(--oc-blue-1-rgb, 208, 235, 255), 1);
+          border-color: rgb(var(--oc-blue-2-rgb, 165, 216, 255), 1);
+        }
+
+        /* Support for Redmine versions below 6.0 */
+        &:not(:has(svg)) {
+          padding-inline-start: 20px;
+          background-position-x: 4px;
+          display: inline-flex;
+          align-items: center;
+
+          &.icon-only {
+            height: auto;
+            padding-right: 0;
+          }
+        }
       }
 
       @media screen and (max-width: 899px) {
@@ -963,12 +1297,41 @@
       }
     }
 
-    div:is(.root, .child):has(> a.project):hover .link-box {
-      max-height: 1em;
+    .link-box:not(.icon-only-link-box):has(> :nth-child(5)) {
+      a {
+        padding: 3px 5px;
+        width: 14px;
+
+        &:hover {
+          width: auto;
+          padding-inline-end: 5px;
+          
+          & + a {
+            box-shadow: none;
+          }
+        }
+
+        /* Support for Redmine versions below 6.0 */
+        &:not(:has(svg)) {
+          width: 0;
+          padding-inline-start: 20px;
+          padding-inline-end: 0;
+        }
+      }
+
+      a:not(:first-of-type) {
+        box-shadow: #fff -5px 0 10px 0;
+      }
+    }
+
+    .link-box.always-show, div:is(.root, .child):has(> a.project):hover .link-box {
+      max-height: calc(1em + 6px);
       opacity: 1;
       pointer-events: auto;
-      margin-top: 5px;
-      margin-bottom: 5px;
+    }
+
+    .link-box.always-show, div.child:has(> a.project):hover .link-box {
+      margin-top: 6px;
     }
   }
 
