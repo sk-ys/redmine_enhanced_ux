@@ -1166,6 +1166,8 @@
         background-color: rgb(var(--oc-blue-1-rgb, 208, 235, 255), 0.3);
         border: 1px solid rgb(var(--oc-blue-2-rgb, 165, 216, 255), 0.3);
         padding: 3px 7px 3px 5px;
+        overflow: hidden;
+        transition: width 0.3s ease;
 
         &:first-of-type {
           margin-left: 5px;
@@ -1187,6 +1189,25 @@
         a {
           background-size: 14px;
         }
+      }
+    }
+
+    .link-box:has(> :nth-child(5)) {
+      a {
+        padding: 3px 5px;
+        width: 14px;
+
+        &:hover {
+          width: auto;
+          
+          & + a {
+            box-shadow: none;
+          }
+        }
+      }
+
+      a:not(:first-of-type) {
+        box-shadow: #fff -5px 0 10px 0;
       }
     }
 
