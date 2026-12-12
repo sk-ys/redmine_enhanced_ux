@@ -10,6 +10,7 @@
       compactQueryForm: true,
       projectShortcutMenu: {
         enabled: true,
+        iconOnly: false,
         newIssue: true,
         activity: false,
         roadmap: false,
@@ -34,6 +35,7 @@
         labelViewSettings: "View Settings",
         labelCompactQueryForm: "Compact Query Form",
         labelProjectShortcutMenu: "Project Shortcut Menu",
+        labelProjectShortcutMenuIconOnly: "Show project shortcut menu as icons only",
         labelCollapsibleSubprojects: "Collapsible Subprojects",
         labelToggleDescriptionFeature: "Toggle Description Feature",
         labelSaveAndReload: "Save and Reload",
@@ -62,6 +64,7 @@
         labelViewSettings: "表示設定",
         labelCompactQueryForm: "コンパクトな抽出条件",
         labelProjectShortcutMenu: "プロジェクトショートカットメニュー",
+        labelProjectShortcutMenuIconOnly: "プロジェクトショートカットメニューをアイコンのみ表示",
         labelCollapsibleSubprojects: "サブプロジェクトの折りたたみ",
         labelToggleDescriptionFeature: "説明の表示切替機能",
         labelSaveAndReload: "保存して再読み込み",
@@ -304,6 +307,11 @@
               settings.projectShortcutMenu?.projectSettings,
               1,
             ),
+            generateSettingItem(
+              i18n.labelProjectShortcutMenuIconOnly,
+              "project_shortcut_menu_icon_only",
+              settings.projectShortcutMenu?.iconOnly,
+            ),
           )
           .append(
             generateSettingItem(
@@ -346,6 +354,9 @@
                   ),
                   projectShortcutMenu: {
                     enabled: $("#project_shortcut_menu_enabled").prop(
+                      "checked",
+                    ),
+                    iconOnly: $("#project_shortcut_menu_icon_only").prop(
                       "checked",
                     ),
                     activity: $("#project_shortcut_menu_activity").prop(
@@ -593,7 +604,11 @@
 
           if (settings.projectShortcutMenu?.newIssue) {
             const $newIssueLink = $("<a>")
-              .attr("href", `${projectHref}/issues/new`)
+              .attr({
+                "href": `${projectHref}/issues/new`,
+                "aria-label": i18n.labelNewIssue,
+                "title": i18n.labelNewIssue
+              })
               .text(i18n.labelNewIssue)
               .addClass("icon icon-add")
               .appendTo($linkBox);
@@ -602,7 +617,11 @@
 
           if (settings.projectShortcutMenu?.activity) {
             const $activityLink = $("<a>")
-              .attr("href", `${projectHref}/activity`)
+              .attr({
+                "href": `${projectHref}/activity`,
+                "aria-label": i18n.labelActivity,
+                "title": i18n.labelActivity
+              })
               .text(i18n.labelActivity)
               .addClass("icon icon-history")
               .appendTo($linkBox);
@@ -611,7 +630,11 @@
 
           if (settings.projectShortcutMenu?.roadmap) {
             const $roadmapLink = $("<a>")
-              .attr("href", `${projectHref}/roadmap`)
+              .attr({
+                "href": `${projectHref}/roadmap`,
+                "aria-label": i18n.labelRoadmap,
+                "title": i18n.labelRoadmap
+              })
               .text(i18n.labelRoadmap)
               .addClass("icon icon-package")
               .appendTo($linkBox);
@@ -620,7 +643,11 @@
 
           if (settings.projectShortcutMenu?.issues) {
             const $issueListLink = $("<a>")
-              .attr("href", `${projectHref}/issues`)
+              .attr({
+                "href": `${projectHref}/issues`,
+                "aria-label": i18n.labelIssues,
+                "title": i18n.labelIssues
+              })
               .text(i18n.labelIssues)
               .addClass("icon icon-list")
               .appendTo($linkBox);
@@ -629,7 +656,11 @@
 
           if (settings.projectShortcutMenu?.spentTime) {
             const $spentTimeLink = $("<a>")
-              .attr("href", `${projectHref}/time_entries`)
+              .attr({
+                "href": `${projectHref}/time_entries`,
+                "aria-label": i18n.labelSpentTime,
+                "title": i18n.labelSpentTime
+              })
               .text(i18n.labelSpentTime)
               .addClass("icon icon-time")
               .appendTo($linkBox);
@@ -638,7 +669,11 @@
 
           if (settings.projectShortcutMenu?.gantt) {
             const $ganttLink = $("<a>")
-              .attr("href", `${projectHref}/issues/gantt`)
+              .attr({
+                "href": `${projectHref}/issues/gantt`,
+                "aria-label": i18n.labelGantt,
+                "title": i18n.labelGantt
+              } )
               .text(i18n.labelGantt)
               .addClass("icon icon-stats")
               .appendTo($linkBox);
@@ -647,7 +682,11 @@
 
           if (settings.projectShortcutMenu?.calendar) {
             const $calendarLink = $("<a>")
-              .attr("href", `${projectHref}/issues/calendar`)
+              .attr({
+                "href": `${projectHref}/issues/calendar`,
+                "aria-label": i18n.labelCalendar,
+                "title": i18n.labelCalendar
+              })
               .text(i18n.labelCalendar)
               .addClass("icon icon-time")
               .appendTo($linkBox);
@@ -657,7 +696,11 @@
 
           if (settings.projectShortcutMenu?.news) {
             const $newsLink = $("<a>")
-              .attr("href", `${projectHref}/news`)
+              .attr({
+                "href": `${projectHref}/news`,
+                "aria-label": i18n.labelNews,
+                "title": i18n.labelNews
+              })
               .text(i18n.labelNews)
               .addClass("icon icon-news")
               .appendTo($linkBox);
@@ -666,7 +709,11 @@
 
           if (settings.projectShortcutMenu?.documents) {
             const $documentsLink = $("<a>")
-              .attr("href", `${projectHref}/documents`)
+              .attr({
+                "href": `${projectHref}/documents`,
+                "aria-label": i18n.labelDocuments,
+                "title": i18n.labelDocuments
+              })
               .text(i18n.labelDocuments)
               .addClass("icon icon-document")
               .appendTo($linkBox);
@@ -675,7 +722,11 @@
 
           if (settings.projectShortcutMenu?.wiki) {
             const $wikiLink = $("<a>")
-              .attr("href", `${projectHref}/wiki`)
+              .attr({
+                "href": `${projectHref}/wiki`,
+                "aria-label": i18n.labelWiki,
+                "title": i18n.labelWiki
+              })
               .text(i18n.labelWiki)
               .addClass("icon icon-wiki-page")
               .appendTo($linkBox);
@@ -684,7 +735,11 @@
 
           if (settings.projectShortcutMenu?.forums) {
             const $forumsLink = $("<a>")
-              .attr("href", `${projectHref}/boards`)
+              .attr({
+                "href": `${projectHref}/boards`,
+                "aria-label": i18n.labelForums,
+                "title": i18n.labelForums
+              })
               .text(i18n.labelForums)
               .addClass("icon icon-comment")
               .appendTo($linkBox);
@@ -693,7 +748,11 @@
 
           if (settings.projectShortcutMenu?.files) {
             const $filesLink = $("<a>")
-              .attr("href", `${projectHref}/files`)
+              .attr({
+                "href": `${projectHref}/files`,
+                "aria-label": i18n.labelFiles,
+                "title": i18n.labelFiles
+              })
               .text(i18n.labelFiles)
               .addClass("icon icon-file")
               .appendTo($linkBox);
@@ -702,7 +761,11 @@
 
           if (settings.projectShortcutMenu?.repository) {
             const $repositoryLink = $("<a>")
-              .attr("href", `${projectHref}/repository`)
+              .attr({
+                "href": `${projectHref}/repository`,
+                "aria-label": i18n.labelRepository,
+                "title": i18n.labelRepository
+              })
               .text(i18n.labelRepository)
               .addClass("icon icon-changeset")
               .appendTo($linkBox);
@@ -711,11 +774,25 @@
 
           if (settings.projectShortcutMenu?.projectSettings) {
             const $settingLink = $("<a>")
-              .attr("href", `${projectHref}/settings`)
+              .attr({
+                "href": `${projectHref}/settings`,
+                "aria-label": i18n.labelSettings,
+                "title": i18n.labelSettings
+              })
               .text(i18n.labelSettings)
               .addClass("icon icon-settings")
               .appendTo($linkBox);
             insertSvgIcon($settingLink, "icon--settings", 14);
+          }
+
+          if (settings.projectShortcutMenu?.iconOnly) {
+            $linkBox
+              .addClass("icon-only")
+              .children("a").addClass("icon-only");
+          } else {
+            $linkBox.children("a").each((i, el) => {
+              $(el).attr("title", null);
+            });
           }
 
           return $linkBox;
@@ -1192,7 +1269,7 @@
       }
     }
 
-    .link-box:has(> :nth-child(5)) {
+    .link-box:not(.icon-only):has(> :nth-child(5)) {
       a {
         padding: 3px 5px;
         width: 14px;
