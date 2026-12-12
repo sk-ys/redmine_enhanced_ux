@@ -787,7 +787,7 @@
 
           if (settings.projectShortcutMenu?.iconOnly) {
             $linkBox
-              .addClass("icon-only")
+              .addClass("icon-only-link-box")
               .children("a").addClass("icon-only");
           } else {
             $linkBox.children("a").each((i, el) => {
@@ -1260,6 +1260,19 @@
           background-color: rgb(var(--oc-blue-1-rgb, 208, 235, 255), 1);
           border-color: rgb(var(--oc-blue-2-rgb, 165, 216, 255), 1);
         }
+
+        /* Support for Redmine versions below 6.0 */
+        &:not(:has(svg)) {
+          padding-inline-start: 20px;
+          background-position-x: 4px;
+          display: inline-flex;
+          align-items: center;
+
+          &.icon-only {
+            height: auto;
+            padding-right: 0;
+          }
+        }
       }
 
       @media screen and (max-width: 899px) {
@@ -1269,17 +1282,25 @@
       }
     }
 
-    .link-box:not(.icon-only):has(> :nth-child(5)) {
+    .link-box:not(.icon-only-link-box):has(> :nth-child(5)) {
       a {
         padding: 3px 5px;
         width: 14px;
 
         &:hover {
           width: auto;
+          padding-inline-end: 5px;
           
           & + a {
             box-shadow: none;
           }
+        }
+
+        /* Support for Redmine versions below 6.0 */
+        &:not(:has(svg)) {
+          width: 0;
+          padding-inline-start: 20px;
+          padding-inline-end: 0;
         }
       }
 
