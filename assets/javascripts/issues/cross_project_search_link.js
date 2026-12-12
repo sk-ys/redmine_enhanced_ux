@@ -44,6 +44,47 @@ addEventListener("DOMContentLoaded", () => {
   };
   const i18n = { ...i18nAll["en"], ...i18nAll[document.documentElement.lang] };
 
+  const applicationScript = document.querySelector(
+    "head script[src*='/assets/application-'], " +
+      "head script[src*='/assets/application.js'], " +
+      "head script[src*='/javascripts/application.js']",
+  );
+  const applicationScriptSrc = applicationScript?.getAttribute("src");
+  const homeUrl =
+    (applicationScriptSrc?.match(/^(.*?)(?:\/(?:assets|javascripts)\/)/)?.[1] ||
+      "") + "/";
+  const svgIcons = new (class SVGIcons {
+    constructor() {
+      const extractedPath = this.#extractIconPath();
+      this.basePath = extractedPath ? homeUrl + extractedPath : null;
+    }
+    #extractIconPath() {
+      const elem = document.querySelector(
+        "use[href*='/assets/icons-'][href*='.svg#']",
+      );
+      const match =
+        elem
+          ?.getAttribute("href")
+          ?.match(/\/(assets\/icons-[a-f0-9]+\.svg)#/) || null;
+      return match ? match[1] : null;
+    }
+    generateSvgIconTag(key, size = 18) {
+      if (!this.basePath) return null;
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNamespace, "svg");
+      svg.setAttribute("class", `s${size} icon-svg`);
+      svg.setAttribute("aria-hidden", "true");
+
+      const use = document.createElementNS(svgNamespace, "use");
+      use.setAttribute("href", `${this.basePath}#${key}`);
+      svg.appendChild(use);
+      return svg;
+    }
+    get magnifier() {
+      return this.generateSvgIconTag("icon--search", 18);
+    }
+  })();
+
   function prependCrossProjectSearchLink() {
     if (
       document.querySelector(
@@ -53,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
       return;
 
     const crossProjectsSearchLink = document.createElement("a");
-    crossProjectsSearchLink.classList.add("search-across-all-projects");
+    crossProjectsSearchLink.classList.add("search-across-all-projects", "icon");
     crossProjectsSearchLink.textContent = i18n.crossProjectSearch;
     crossProjectsSearchLink.setAttribute(
       "title",
@@ -62,6 +103,11 @@ addEventListener("DOMContentLoaded", () => {
     crossProjectsSearchLink.addEventListener("click", () => {
       location.href = location.href.replace(/(\/projects\/.+\/)/, "/");
     });
+    if (svgIcons.magnifier) {
+      crossProjectsSearchLink.prepend(svgIcons.magnifier);
+    } else {
+      crossProjectsSearchLink.classList.add("icon-magnifier");
+    }
 
     const queryButtons = document.querySelector(
       "#query_form_with_buttons>.buttons",
