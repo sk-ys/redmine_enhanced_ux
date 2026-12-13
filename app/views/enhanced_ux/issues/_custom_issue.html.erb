@@ -1796,7 +1796,6 @@
             .appendTo(this.#$elem);
 
           $submitButton
-            .on("click", issueLayoutManager.resetForm)
             .on("mouseenter", () => {
               if ($("#quick_notes2 #add_notes").length > 0) {
                 $submitButton.attr("title", resources.messageSubmitAll);
