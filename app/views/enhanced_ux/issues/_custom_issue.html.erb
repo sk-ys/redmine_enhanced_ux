@@ -3613,6 +3613,10 @@
         #quick_notes2 {
           flex: 0 0 auto;
 
+          &:has(#add_notes) {
+            height: 300px;  /* Initial height when #add_notes is present */
+          }
+
           #issue_notes:not(.hidden) {
             height: 100% !important;
             resize: none;
