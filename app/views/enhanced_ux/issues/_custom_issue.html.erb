@@ -53,7 +53,6 @@
         sideBySideMode: "Side-by-side mode",
         labelView: "View",
         labelEdit: "Edit",
-        labelAddQuickNotes: "Add quick notes",
         labelCancel: "Cancel",
         labelFixed: "Fixed",
         labelUnfixed: "Unfixed",
@@ -66,15 +65,15 @@
           "⚠️Sends all changes in the edit fields, quick notes fields, " +
           "and attachments, and then reloads the page.",
         labelSubmitAll: "Submit all",
-        labelSubmitQuickNotesWithAttachments:
-          "Submit quick notes with attachments",
-        titleSubmitNotes: "Note: Attachments are sent at the same time",
+        labelSubmitQuickNotes: "Submit quick notes",
+        messageSubmitNotes: "ⓘ Attachments are sent at the same time",
         confirmResetWidth: "Do you want to reset the width?",
         helpSideBySideMode:
           "Display the history column to the right of the issue description " +
           "column.",
         labelQuickNotes: "Quick notes",
-        closeQuickNotes: "Close quick notes",
+        labelCloseQuickNotes: "Close",
+        messageCloseQuickNotes: "Close quick notes",
         labelSwitchQuickNotesPosition: "Switch quick notes position",
         messageFailedToSend: "Failed to send",
         messageDisplayNotesFieldHere: "Display the notes field here",
@@ -134,7 +133,6 @@
         sideBySideMode: "左右に並べて表示",
         labelView: "表示",
         labelEdit: "編集",
-        labelAddQuickNotes: "クイックコメントの追加",
         labelCancel: "キャンセル",
         labelFixed: "固定",
         labelUnfixed: "固定解除",
@@ -147,12 +145,13 @@
           "⚠️編集欄、クイックコメント欄、添付ファイルの変更内容の全てを送信し、" +
           "ページを再読み込みします。",
         labelSubmitAll: "全てを送信",
-        labelSubmitQuickNotesWithAttachments:
-          "クイックコメントと添付ファイルを送信",
+        labelSubmitQuickNotes: "クイックコメントを送信",
+        messageSubmitNotes: "ⓘ 添付ファイルも同時に送信されます",
         confirmResetWidth: "幅をリセットしますか？",
         helpSideBySideMode: "履歴欄をチケット説明欄の右隣に表示します。",
         labelQuickNotes: "クイックコメント",
-        closeQuickNotes: "クイックコメントを閉じる",
+        labelCloseQuickNotes: "閉じる",
+        messageCloseQuickNotes: "クイックコメント欄を閉じる",
         labelSwitchQuickNotesPosition: "クイックコメントの位置を切り替え",
         messageFailedToSend: "送信に失敗しました",
         messageDisplayNotesFieldHere: "コメント欄をここに表示する",
@@ -1745,9 +1744,12 @@
             .on("click", this.enableInlineNotes);
 
           const $buttonCloseQuickNotes = $("<button>")
-            .attr("type", "button")
-            .attr("id", "quick_notes2-close-button")
-            .text(resources.closeQuickNotes)
+            .attr({
+              type: "button",
+              id: "quick_notes2-close-button",
+              title: resources.messageCloseQuickNotes
+            })
+            .text(resources.labelCloseQuickNotes)
             .appendTo($quickNotes2Buttons)
             .on("click", () => {
               issueLayoutManager.resetForm();
@@ -1755,9 +1757,12 @@
             });
 
           const $buttonSubmitNotes = $("<button>")
-            .attr("type", "button")
-            .attr("id", "quick_notes2-submit-button")
-            .text(resources.labelSubmitQuickNotesWithAttachments)
+            .attr({
+              type: "button",
+              id: "quick_notes2-submit-button",
+              title: resources.messageSubmitNotes,
+            })
+            .text(resources.labelSubmitQuickNotes)
             .on("click", () => {
               asyncAjaxSubmitNotesWithAttachments().then(() => {
                 issueLayoutManager.resetForm();
@@ -2508,14 +2513,16 @@
       class NotesDialog extends BaseDialog {
         constructor(config = {}, dependencies = {}) {
           const notesDialogConfig = {
-            title: resources.labelAddQuickNotes,
+            title: resources.labelQuickNotes,
             autoOpen: false,
             destroyDialogWhenClose: false,
             position: { my: "left+100 top+200", at: "left top", of: window },
             buttons: [
               {
-                text: resources.labelSubmitQuickNotesWithAttachments,
+                text: resources.labelSubmitQuickNotes,
                 click: asyncAjaxSubmitNotesWithAttachments,
+                title: resources.messageSubmitNotes,
+                class: "qn-submit"
               },
               {
                 text: resources.labelSubmitAll,
@@ -2523,6 +2530,7 @@
                   $("#issue-form").submit();
                 },
                 title: resources.messageSubmitAll,
+                class: "qn-submit-all"
               },
             ],
             open: () => {
@@ -3639,6 +3647,13 @@
     }
   }
 
+  #add_notes {
+    textarea,
+    .wiki-preview {
+      width: 100%;
+    }
+  }
+
   #quick_notes2 {
     background-color: #f4f7f9;
     display: flex;
@@ -3718,12 +3733,16 @@
   #restore-notes-pane-button {
     cursor: pointer;
     margin: 0;
-    color: #999;
+    color: #454545;
     height: auto;
+    border: 1px solid #c5c5c5;
+    background-color: #f6f6f6;
 
     &:hover {
-      font-weight: bold;
-      color: #444;
+      /* font-weight: bold; */
+      color: #2b2b2b;
+      background-color: #ededed;
+      border: 1px solid #ccc;
     }
   }
   #quick_notes2-open-button {
@@ -3746,6 +3765,7 @@
   #quick_notes2-close-button,
   #quick_notes2-submit-button {
     margin-top: 10px;
+    padding: 5px 10px;
   }
   #quick_notes2:has(#add_notes) #quick_notes2-open-button,
   #quick_notes2:not(:has(#add_notes)) > div.box,
@@ -3960,7 +3980,7 @@
 
       .jstEditor {
         /* note: 30px is private notes checkbox height + space */
-        height: calc(100% - 30px);
+        height: calc(100% - 35px);
 
         textarea,
         .wiki-preview {
