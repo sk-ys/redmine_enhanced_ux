@@ -1711,6 +1711,15 @@
               .prepend($("#add_notes"));
           }
         }
+        updateSubmitButtonTitle(e) {
+          const hasAttachments = $(
+            "#new-attachments .attachments_fields",
+          ).children().length > 0;
+          e.currentTarget.setAttribute(
+            "title",
+            hasAttachments ? resources.messageSubmitQuickNotes : "",
+          );
+        }
         #init() {
           this.#$elem = $("<form>")
             .attr("id", "quick_notes2")
@@ -1771,19 +1780,7 @@
                   .removeAttr("data-changed"); // Support for 2-pane mode
               });
             })
-            .on("mouseover", (e) => {
-              const attachmentCount = $(
-                "#new-attachments .attachments_fields",
-              ).children().length;
-              if (attachmentCount > 0) {
-                e.currentTarget.setAttribute(
-                  "title",
-                  resources.messageSubmitQuickNotes,
-                );
-              } else {
-                e.currentTarget.setAttribute("title", "");
-              }
-            })
+            .on("pointerenter", QuickNotes2.updateSubmitButtonTitle)
             .appendTo($quickNotes2Buttons);
 
           const $issueFormButtons = $("<div>")
@@ -2536,19 +2533,7 @@
                 click: asyncAjaxSubmitNotesWithAttachments,
                 title: resources.messageSubmitQuickNotes,
                 class: "qn-submit",
-                mouseover: (e) => {
-                  const attachmentCount = $(
-                    "#new-attachments .attachments_fields",
-                  ).children().length;
-                  if (attachmentCount > 0) {
-                    e.currentTarget.setAttribute(
-                      "title",
-                      resources.messageSubmitQuickNotes,
-                    );
-                  } else {
-                    e.currentTarget.setAttribute("title", "");
-                  }
-                },
+                pointerenter: QuickNotes2.updateSubmitButtonTitle,
               },
               {
                 text: resources.labelSubmitAll,
