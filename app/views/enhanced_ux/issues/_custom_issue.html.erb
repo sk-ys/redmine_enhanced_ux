@@ -1711,11 +1711,14 @@
               .prepend($("#add_notes"));
           }
         }
-        updateSubmitButtonTitle(e) {
+        static updateSubmitButtonTitle(e) {
+          const currentTarget = e.currentTarget;
+          if (!currentTarget) return;
+
           const hasAttachments = $(
             "#new-attachments .attachments_fields",
           ).children().length > 0;
-          e.currentTarget.setAttribute(
+          currentTarget.setAttribute(
             "title",
             hasAttachments ? resources.messageSubmitQuickNotes : "",
           );
@@ -2530,10 +2533,12 @@
             buttons: [
               {
                 text: resources.labelSubmitQuickNotes,
-                click: asyncAjaxSubmitNotesWithAttachments,
                 title: resources.messageSubmitQuickNotes,
                 class: "qn-submit",
-                pointerenter: QuickNotes2.updateSubmitButtonTitle,
+                on: {
+                  click: asyncAjaxSubmitNotesWithAttachments,
+                  pointerenter: QuickNotes2.updateSubmitButtonTitle,
+                },
               },
               {
                 text: resources.labelSubmitAll,
